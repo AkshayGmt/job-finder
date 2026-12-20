@@ -1,0 +1,334 @@
+/* =================================
+   RESUMEMATCH — DARK UI THEME
+   Charcoal background, white text,
+   indigo → cyan accents
+================================= */
+
+:root {
+    --primary: #6366f1;
+    --primary-light: #818cf8;
+    --primary-dark: #4f46e5;
+    --accent: #22d3ee;
+    --background: #14161c;      /* soft charcoal page */
+    --surface: #1d2028;         /* cards */
+    --surface-2: #252935;       /* inputs, raised areas */
+    --text: #ffffff;
+    --text-soft: #d5dbe6;
+    --muted: #9aa5b8;
+    --border: #2e3342;
+    --glow: rgba(99, 102, 241, 0.35);
+}
+
+/* Main application */
+.stApp {
+    background:
+        radial-gradient(900px 420px at 85% -5%, rgba(99, 102, 241, 0.16), transparent 60%),
+        radial-gradient(700px 360px at 0% 0%, rgba(34, 211, 238, 0.09), transparent 60%),
+        var(--background);
+    color: var(--text);
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* Main content width and spacing */
+.block-container {
+    max-width: 1350px;
+    padding: 2.2rem 2.5rem 3rem;
+}
+
+/* Top bar */
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0f1115 0%, #181b22 100%);
+    border-right: 1px solid var(--border);
+}
+
+section[data-testid="stSidebar"] > div {
+    padding-top: 2rem;
+}
+
+section[data-testid="stSidebar"] * {
+    color: #e8ecf4;
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    color: #ffffff;
+}
+
+/* Headings */
+h1 {
+    color: #ffffff !important;
+    font-size: 2.35rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -1px;
+}
+
+h2 {
+    color: #ffffff !important;
+    font-size: 1.55rem !important;
+    font-weight: 750 !important;
+}
+
+h3 {
+    color: #f1f4fa !important;
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+}
+
+/* Text */
+p,
+li,
+span,
+label,
+.stMarkdown {
+    color: var(--text-soft);
+}
+
+p {
+    line-height: 1.65;
+}
+
+[data-testid="stCaptionContainer"] {
+    color: var(--muted);
+}
+
+a {
+    color: var(--accent) !important;
+}
+
+/* Input fields */
+div[data-baseweb="input"] > div,
+div[data-baseweb="select"] > div,
+div[data-baseweb="textarea"] {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-height: 44px;
+    color: #ffffff;
+}
+
+div[data-baseweb="input"] input,
+div[data-baseweb="textarea"] textarea,
+div[data-baseweb="select"] span {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted) !important;
+    -webkit-text-fill-color: var(--muted);
+}
+
+div[data-baseweb="input"] > div:focus-within,
+div[data-baseweb="select"] > div:focus-within,
+div[data-baseweb="textarea"]:focus-within {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.25);
+}
+
+/* Dropdown menus */
+div[data-baseweb="popover"] ul,
+div[data-baseweb="menu"] {
+    background: var(--surface-2) !important;
+    color: #ffffff;
+}
+
+/* Labels */
+.stTextInput label,
+.stSelectbox label,
+.stFileUploader label {
+    color: #ffffff !important;
+    font-weight: 650 !important;
+}
+
+/* Buttons */
+.stButton > button,
+.stDownloadButton > button {
+    background: linear-gradient(135deg, #4f46e5, #6366f1 55%, #22d3ee);
+    background-size: 160% 100%;
+    background-position: 0% 0%;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem 1.1rem;
+    min-height: 44px;
+    font-weight: 650;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px var(--glow);
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background-position: 100% 0%;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(99, 102, 241, 0.5);
+}
+
+.stButton > button:focus-visible,
+.stDownloadButton > button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* External link buttons */
+.stLinkButton > a {
+    background: rgba(99, 102, 241, 0.14);
+    color: #c7d2fe !important;
+    border: 1px solid rgba(129, 140, 248, 0.45);
+    border-radius: 9px;
+    font-weight: 650;
+    min-height: 42px;
+    transition: all 0.2s ease;
+}
+
+.stLinkButton > a:hover {
+    background: rgba(99, 102, 241, 0.28);
+    border-color: var(--primary-light);
+    color: #ffffff !important;
+}
+
+/* Job cards and bordered containers */
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    transition: all 0.2s ease;
+}
+
+div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    border-color: var(--primary-light);
+    box-shadow: 0 10px 28px rgba(99, 102, 241, 0.22);
+}
+
+/* Metrics */
+div[data-testid="stMetric"] {
+    background: linear-gradient(160deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+[data-testid="stMetricLabel"] {
+    color: var(--muted) !important;
+    font-weight: 600;
+}
+
+[data-testid="stMetricValue"] {
+    color: #ffffff !important;
+    font-weight: 800;
+}
+
+/* File uploader */
+[data-testid="stFileUploader"] {
+    background: var(--surface);
+    border: 1.5px dashed var(--primary-light);
+    border-radius: 14px;
+    padding: 12px;
+    transition: all 0.2s ease;
+}
+
+[data-testid="stFileUploader"]:hover {
+    border-color: var(--accent);
+    background: var(--surface-2);
+}
+
+[data-testid="stFileUploader"] section,
+[data-testid="stFileUploaderDropzone"] {
+    background: transparent;
+    color: #ffffff;
+}
+
+/* Progress bar */
+.stProgress > div > div > div {
+    background: linear-gradient(90deg, #6366f1, #22d3ee);
+    border-radius: 20px;
+}
+
+/* Alerts */
+[data-testid="stAlert"] {
+    background: var(--surface-2);
+    color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+/* Expanders */
+[data-testid="stExpander"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* Tabs */
+button[data-baseweb="tab"] {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    color: #ffffff;
+}
+
+div[data-baseweb="tab-highlight"] {
+    background: linear-gradient(90deg, #6366f1, #22d3ee);
+}
+
+/* Dividers */
+hr {
+    border-color: var(--border);
+    margin: 1.5rem 0;
+}
+
+/* Dataframes */
+[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3a4054;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 1.8rem !important;
+    }
+}
